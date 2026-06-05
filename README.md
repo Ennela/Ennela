@@ -1,16 +1,29 @@
-## Hi there 👋
+# Hi, I'm Kien 👋
 
-<!--
-**Ennela/Ennela** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Backend-focused developer building **IELTS SmartPrep** — a practice platform with AI-assisted explanations.
 
-Here are some ideas to get you started:
+- 📍 HaNoi
+- 🧠 Interested in: System design, clean architecture, testing, AI integration
+- 📫 Contact: [remkyorosi@gmail.com](mailto:remkyorosi@gmail.com)
+- 🔗 Links: [GitHub](https://github.com/Ennela) 
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+
+## Featured Projects
+
+### IELTS SmartPrep
+Practice IELTS with smart review, AI explanations, and scalable backend services.  
+**Tech:** Spring Boot · PostgreSQL · React · Redis · Docker  
+**Highlights:**
+- Resilient AI integration (retry/timeout/validation)
+- Structured schema + Flyway migrations
+- Review flow for user answers and detailed analytics
+
+Links: [Repo](https://github.com/ielts-smartprep) 
+
+##Tech Stack
+
+**Backend:** Java · Spring Boot · REST · JPA/Hibernate  
+**Database:** PostgreSQL · Redis  
+**Frontend:** React · TypeScript  
+**DevOps:** Docker · GitHub Actions  
+**Tools:** Swagger/OpenAPI · Testcontainers · JUnit/Mockito
