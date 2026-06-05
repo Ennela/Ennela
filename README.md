@@ -18,7 +18,7 @@ Practice IELTS with smart review, AI explanations, and scalable backend services
 - Structured schema + Flyway migrations
 - Review flow for user answers and detailed analytics
 
-Links: [Repo](https://github.com/ielts-smartprep) 
+Links: [Repo](https://github.com/Ennela/ielts-smartprep) 
 
 ##Tech Stack
 
