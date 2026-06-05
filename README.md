@@ -5,7 +5,7 @@ Backend-focused developer building **IELTS SmartPrep** — a practice platform w
 - 📍 HaNoi
 - 🧠 Interested in: System design, clean architecture, testing, AI integration
 - 📫 Contact: [remkyorosi@gmail.com](mailto:remkyorosi@gmail.com)
-- 🔗 Links: [GitHub](https://github.com/Ennela) 
+- 🔗 Links: [GitHub](https://github.com/Ennela) [Facebook](https://www.facebook.com/nguyenkien.sora/) 
 
 
 ## Featured Projects
@@ -20,7 +20,7 @@ Practice IELTS with smart review, AI explanations, and scalable backend services
 
 Links: [Repo](https://github.com/Ennela/ielts-smartprep) 
 
-##Tech Stack
+## Tech Stack
 
 **Backend:** Java · Spring Boot · REST · JPA/Hibernate  
 **Database:** PostgreSQL · Redis  
