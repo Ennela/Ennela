@@ -5,7 +5,7 @@ Backend-focused developer building **IELTS SmartPrep** — a practice platform w
 - 📍 HaNoi
 - 🧠 Interested in: System design, clean architecture, testing, AI integration
 - 📫 Contact: [remkyorosi@gmail.com](mailto:remkyorosi@gmail.com)
-- 🔗 Links: [GitHub](https://github.com/Ennela) [Facebook](https://www.facebook.com/nguyenkien.sora/) 
+- 🔗 Links: [Facebook](https://www.facebook.com/nguyenkien.sora/) 
 
 
 ## Featured Projects
