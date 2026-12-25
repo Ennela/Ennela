@@ -8,27 +8,52 @@ My two main projects are **StockFlow**, an online shop backend that keeps stock 
 
 ### 📦 StockFlow (MechNest)
 
-The backend and storefront of a gaming peripherals shop, built to prove that orders, stock and payments stay correct under concurrent requests and duplicate callbacks.
+The backend and storefront of an online shop for gaming peripherals.
 
 **[Live demo](https://mechnest.kien5436.id.vn)** · **[API docs](https://mechnest.kien5436.id.vn/swagger-ui.html)** · payments are simulated
 
-- **No overselling:** stock is reserved with a single conditional `UPDATE`. In the integration test, 20 concurrent orders for the last unit give exactly 1 success.
-- **Safe retries:** `Idempotency-Key` on orders, payments and refunds, so a repeated request does not create a second order.
-- **Guarded order states:** payment, cancellation and expiry compete for the same row, and only one can win.
-- **Traceable stock:** every change is written to a stock ledger, and admin actions go to an audit log.
+**What it does**
+- Customers search products, fill a cart, place orders, pay, cancel and request refunds.
+- Admins manage products, adjust stock, process orders and read the audit log.
+
+**Problems it solves**
+
+| Problem | Solution | Tested result |
+|---|---|---|
+| Many customers buy the last item at once | Reserve stock with one conditional SQL `UPDATE` | 20 simultaneous orders for 1 item: 1 succeeds, 19 are rejected |
+| A customer's app sends the same order again | `Idempotency-Key` on orders, payments and refunds | 10 identical requests: 1 order |
+| The payment result arrives more than once | An order can only move to "paid" from "waiting for payment" | 20 identical callbacks: paid once, stock deducted once |
+| Repeated cancellations return too much stock | The same check on every order status change | 20 simultaneous cancellations: stock returned once |
+| Unpaid orders hold stock forever | A scheduled job expires orders after a 15-minute payment window | A late payment never revives an expired order |
+
+**Tests:** 1,940 backend tests (35 for concurrency, 1,039 for SQL injection and XSS payloads) and 83 frontend tests, all passing in CI.
 
 **Tech:** Java 21 · Spring Boot 4 · Spring Security (JWT) · MySQL · Flyway · Testcontainers · React · TypeScript · Docker
 
 ### 📚 IELTS SmartPrep
 
-A practice platform for Listening, Reading, Writing and Speaking, with timed mock tests, AI grading for Writing and Speaking, and progress tracking.
+An IELTS practice platform for Listening, Reading, Writing and Speaking.
 
-- **AI that can fail safely:** Gemini calls sit behind retry and a circuit breaker, and never hold a database transaction open.
-- **Fair exam timing:** deadlines are set by the server, so changing the clock in the browser has no effect.
-- **Generated listening audio:** a Python text-to-speech service produces the recordings, stored in MinIO.
-- **Vocabulary review:** spaced repetition based on the SM-2 algorithm.
+**What it does**
+- Learners take timed practice and full mock tests, then review their answers and progress.
+- AI generates practice questions, explains answers, and grades Writing on the 4 IELTS criteria.
+- Learners save vocabulary and review it on a spaced repetition schedule (SM-2).
+
+**Problems it solves**
+
+| Problem | Solution | Result |
+|---|---|---|
+| Slow AI calls (up to 60 seconds per try) use up the database connections | Moved 12 AI operations out of database transactions | 0 connections held while waiting for the AI, checked by a test |
+| The AI service fails or slows down | Retry with increasing delays, plus a circuit breaker | Up to 3 tries; calls pause for 60 seconds when 60% of recent ones fail |
+| AI costs grow with heavy use | Per-user limits stored in Redis | 10 AI requests per minute, 50 per day |
+| Learners extend their mock test time from the browser | The server sets and checks every deadline | Late answers are rejected after a short grace period |
+| Password guessing | Temporary login lock | Locked for 15 minutes after 5 failed attempts |
+
+**Tests:** 1,041 backend tests (112 of them integration tests) and 248 frontend tests, all passing in CI.
 
 **Tech:** Java 17 · Spring Boot 3 · Spring Security (JWT) · MySQL · Flyway · Redis · MinIO · Google Gemini · Resilience4j · React · Docker
+
+<sub>Test counts are from CI runs on 23 December 2026.</sub>
 
 ## Tech stack
 
