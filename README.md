@@ -26,7 +26,7 @@ The backend and storefront of an online shop for gaming peripherals.
 | Repeated cancellations return too much stock | The same check on every order status change | 20 simultaneous cancellations: stock returned once |
 | Unpaid orders hold stock forever | A scheduled job expires orders after a 15-minute payment window | A late payment never revives an expired order |
 
-**Tests:** 1,940 backend tests (35 for concurrency, 1,039 for SQL injection and XSS payloads) and 83 frontend tests, all passing in CI.
+**Tests:** 1,940 backend tests (35 for concurrency, 1,039 in the injection and XSS suites) and 83 frontend tests, all passing in CI.
 
 **Tech:** Java 21 · Spring Boot 4 · Spring Security (JWT) · MySQL · Flyway · Testcontainers · React · TypeScript · Docker
 
@@ -45,11 +45,11 @@ An IELTS practice platform for Listening, Reading, Writing and Speaking.
 
 | Problem | Solution | Result |
 |---|---|---|
-| Slow AI calls (up to 60 seconds per try) use up the database connections | Moved 12 AI operations out of database transactions | 0 connections held while waiting for the AI, checked by a test |
-| The AI service fails or slows down | Retry with increasing delays, plus a circuit breaker | Up to 3 tries; calls pause for 60 seconds when 60% of recent ones fail |
-| AI costs grow with heavy use | Per-user limits stored in Redis | 10 AI requests per minute, 50 per day |
-| Learners extend their mock test time from the browser | The server sets and checks every deadline | Late answers are rejected after a short grace period |
-| Password guessing | Temporary login lock | Locked for 15 minutes after 5 failed attempts |
+| Slow AI calls (up to 60 seconds per try) use up the database connections | Keep AI calls outside database transactions | A test checks 12 AI methods; another measures 0 connections held while a full Writing test is graded |
+| The AI service fails or slows down | Retry with increasing delays, plus a circuit breaker | Up to 3 tries; calls pause for 60 seconds when at least 60% of the last 10 fail |
+| AI costs grow with heavy use | Per-user limits stored in Redis | 10 AI requests per minute and 50 per day by default |
+| Learners extend their mock test time from the browser | The server sets and checks every deadline | Answers sent more than 60 seconds after the deadline are not graded |
+| Password guessing | Temporary login lock | Sign-in locks after 5 failed attempts within 15 minutes, per account and IP address |
 
 **Tests:** 1,041 backend tests (112 of them integration tests) and 248 frontend tests, all passing in CI.
 
