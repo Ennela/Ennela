@@ -34,6 +34,8 @@ The backend and storefront of an online shop for gaming peripherals.
 
 An IELTS practice platform for Listening, Reading, Writing and Speaking.
 
+**[Live demo](https://kien5436.id.vn)** · sign in to practise
+
 **What it does**
 - Learners take timed practice and full mock tests, then review their answers and progress.
 - AI generates practice questions, explains answers, and grades Writing on the 4 IELTS criteria.
